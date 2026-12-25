@@ -1,0 +1,53 @@
+/* Language button and smoother scrolling. */
+.pa-lang{flex:none;min-height:40px;padding:0 12px;border:1px solid #2b2b31;border-radius:12px;background:transparent;color:#f6f4f1;font:700 .85rem 'Hind Siliguri',sans-serif;cursor:pointer}
+.pa-lang:hover{border-color:#ff7a18}
+.pa-lang--floating{position:fixed;top:12px;right:12px;z-index:1500;background:#141417}
+@media (max-width:700px){.header .navbar .pa-lang{margin-left:auto}.dashboard-navbar .pa-lang{margin-left:auto}}
+html[lang=bn] h1,html[lang=bn] .hero h1{line-height:1.3;letter-spacing:0}
+html[lang=bn] h2{line-height:1.35;letter-spacing:0}
+
+/* Blur, looping icons and scroll fade-ins cost the most on weak phones and PCs. */
+.header .navbar,.mobile-tabbar,.dashboard-site-header,.dashboard-navbar,.course-browser,[class*=tabbar]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.header .navbar{background:rgba(20,20,23,.97)}
+[class*=footer-social] *{animation:none!important}
+@media (min-width:701px){.reveal{opacity:1!important;transform:none;transition:border-color .2s,transform .2s!important;transition-delay:0s!important}}
+.card:not(.reveal),.button,.nav-cta{transition:transform .2s,border-color .2s,background-color .2s}
+.pa-seen .site-intro{display:none}
+.site-footer{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@media (max-width:700px){
+.dashboard-navbar{grid-template-columns:minmax(0,1fr) auto auto auto!important}
+.dashboard-navbar .pa-lang{grid-column:2;grid-row:1;align-self:center}
+.dashboard-navbar .dashboard-menu-toggle{grid-column:3}
+.dashboard-navbar .dashboard-nav-profile{grid-column:4}
+.header .navbar .mobile-nav-toggle{order:3}
+.header .navbar .pa-lang{order:2}
+}
+@media (min-width:701px){
+.header .navbar .pa-lang{order:3;margin-left:auto}
+.header .navbar .nav-cta{order:4}
+}
+
+/* Phone menu bar: logo, EN/BN, account picture and menu button always stay on one row. */
+.pa-lang{min-width:44px;letter-spacing:.02em}
+@media (max-width:700px){
+.header .navbar:not(.is-open){display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+.header .navbar:not(.is-open) .nav-brand{order:1;flex:1 1 auto;min-width:0;overflow:hidden;margin-right:auto}
+.header .navbar:not(.is-open) .pa-lang{order:2;margin:0}
+.header .navbar:not(.is-open) .nav-cta.account-nav-link{order:3;flex:none}
+.header .navbar:not(.is-open) .mobile-nav-toggle{order:4;flex:none}
+.header .navbar .brand-icon{flex:none;width:38px;height:38px}
+.header .navbar .brand-name{font-size:clamp(.82rem,4.2vw,1.05rem)}
+.pa-lang{min-width:40px;padding:0 8px}
+}
+/* Open menu: solid background, EN/BN stays on the top row. */
+@media (max-width:700px){
+.header .navbar.is-open{grid-template-columns:minmax(0,1fr) auto auto;background:#09090b;border-radius:0}
+.header .navbar.is-open .pa-lang{grid-column:2;grid-row:1;align-self:center;margin:0}
+.header .navbar.is-open .mobile-nav-toggle{grid-column:3;grid-row:1}
+.header .navbar.is-open .nav-cta{grid-column:1/-1;grid-row:3}
+.header .navbar.is-open .nav-cta.account-nav-link{justify-self:start;align-self:center}
+}
+@media (max-width:700px){
+.header .navbar.is-open .nav-cta.account-nav-link{display:grid;width:44px;min-width:44px;height:44px;flex:none;padding:3px!important}
+.header .navbar .account-nav-avatar{width:34px;height:34px;flex:none}
+}

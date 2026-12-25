@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#09090b">
+    <title>PURE ACADEMY | Mentors</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../CSS/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="../../JS/supabase-config.js" defer></script><script src="../../JS/supabase-client.js" defer></script><script src="../../JS/admin.js" defer></script>
+</head>
+<body data-admin-page="mentors">
+    <header class="admin-header"><a class="brand" href="../../index.html">PURE <strong>ACADEMY</strong><span>ADMIN</span></a><div class="header-actions"><a href="../../index.html">View website</a><button type="button" id="sign-out-button" hidden>Sign out</button></div></header>
+    <main class="admin-main"><div class="page-heading"><p class="eyebrow">People workspace</p><h1>Mentors</h1><p>Add and maintain mentor profiles for the academy.</p></div>
+        <p class="notice" id="admin-status" role="status" aria-live="polite">Checking your admin access...</p>
+        <section class="login-card" id="admin-login" hidden><h2>Admin sign-in required</h2><p>Sign in with the account authorized in the Supabase admin setup.</p><a class="button" href="../Login.html?next=Ahasan/Admin-Mentors.html">Go to login</a></section>
+        <div class="admin-layout" id="admin-app" hidden><nav class="admin-nav" aria-label="Admin workspaces">
+            <a href="Admin.html">Overview</a><a href="Admin-Courses.html">Courses</a><a href="Admin-Lessons.html">Lessons &amp; videos</a><a href="Admin-Payments.html">Payments</a><a href="Admin-Payment-Methods.html">Payment numbers</a><a href="Admin-Students.html">Students</a><a href="Admin-Messages.html">Messages</a><a class="is-current" href="Admin-Mentors.html">Mentors</a>
+        </nav><div class="admin-content"><section class="admin-section">
+            <div class="section-heading"><div><p class="eyebrow">People workspace</p><h2>Mentor profiles</h2></div><button class="button secondary" type="button" id="refresh-button">Refresh</button></div>
+            <form class="editor-form" id="mentor-form">
+                <h3 id="mentor-form-title">Add a mentor</h3><input type="hidden" name="mentor_id">
+                <div class="form-grid">
+                    <label>Full name <input name="full_name" required maxlength="160"></label>
+                    <label>Role / expertise <input name="role" required maxlength="180" placeholder="Web development instructor"></label>
+                    <label class="wide">Bio <textarea name="description" rows="3" maxlength="2000" required></textarea></label>
+                    <label>Focus area 1 <input name="expertise_one" maxlength="120"></label>
+                    <label>Focus area 2 <input name="expertise_two" maxlength="120"></label>
+                    <label class="wide">Profile image URL or path <input name="image_path" maxlength="500" placeholder="/Images/Mentors/mentor-name.jpg"></label>
+                    <label>Sort order <input name="sort_order" type="number" min="0" step="1" value="0" required></label>
+                    <label class="check-field"><input name="active" type="checkbox" checked> Active mentor</label>
+                </div>
+                <div class="form-actions"><button class="button" type="submit">Save mentor</button><button class="button secondary" type="button" id="cancel-mentor-edit" hidden>Cancel edit</button></div>
+                <p class="form-status" id="mentor-status" role="status"></p>
+            </form>
+            <div class="table-wrap"><table><thead><tr><th>Mentor</th><th>Role</th><th>Focus</th><th>Status</th><th></th></tr></thead><tbody id="mentors-table"></tbody></table></div>
+        </section></div></div>
+    </main>
+</body>
+</html>

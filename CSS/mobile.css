@@ -1,0 +1,123 @@
+/* Phone-only improvements. Loaded last; remove its <link> to revert. */
+@media (max-width:700px){
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:rgba(255,122,24,.2)}
+/* 16px fields stop iPhone from zooming in on focus */
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+.header .navbar{border-radius:18px}
+.mobile-nav-toggle{min-width:44px;min-height:44px}
+.header .nav-menu a{min-height:44px}
+.button,.course-tab{min-height:46px}
+.card:hover,.top-course-card:hover .top-course-image,.footer-column a:hover{transform:none}
+.button:active,.card:active,.course-tab:active{transform:scale(.98)}
+.hero h1{font-size:clamp(2.1rem,10vw,2.8rem)}
+.page-heading h1{font-size:clamp(2.1rem,10vw,2.8rem)}
+.slider-dot,.mentor-dot{position:relative}
+.slider-dot::before,.mentor-dot::before{content:"";position:absolute;inset:-14px -4px}
+.mentor-profile-link,.footer-column a{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start}
+.course-card-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.course-card-content .button{width:100%}
+.top-course-content{min-height:0}
+/* courses: one swipeable row of categories */
+.course-search{max-width:none;flex-basis:100%}
+.course-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.course-tab{flex:none}
+/* about: text before the graphic */
+.about-copy{order:-1}
+/* student pages: header links on their own row */
+.student-header,.student-header>nav{flex-wrap:wrap;row-gap:8px;height:auto}
+.student-header a,.lesson-header a,.auth-header a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.site-data-notice{left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:none}
+}
+@media (max-width:700px){
+.mobile-tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding-inline:4px}
+html,.home-page{overflow-x:clip}
+}
+.mobile-tabbar{display:none}
+
+/* Final mobile polish: keep the phone layout compact, consistent, and touch-friendly. */
+@media (max-width:700px){
+body{background:
+radial-gradient(520px 300px at 100% 0,rgba(255,106,14,.16),transparent 72%),
+#09090b}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s ease var(--reveal-delay,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.header{top:8px;padding-inline:8px}
+.header .navbar{min-height:56px;padding:7px 8px 7px 10px;border-radius:16px}
+.brand-icon{width:40px;height:40px}
+.page{padding-inline:14px}
+.home-page{padding-top:96px;padding-bottom:40px}
+.hero{gap:24px}
+.hero-copy{text-align:left}
+.hero h1{max-width:620px;margin-bottom:12px;font-size:clamp(2.15rem,11.5vw,3.15rem);line-height:1.07}
+.hero-description{font-size:.92rem;line-height:1.72}
+.hero-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
+.hero-actions .button{width:100%;min-height:48px;padding-inline:10px;font-size:.82rem}
+.course-slider{aspect-ratio:16/10;border-radius:16px}
+.slider-button{bottom:10px;width:40px;height:40px}
+.slider-button.previous{left:8px}
+.slider-button.next{right:8px}
+.slider-footer{right:58px;bottom:21px;left:58px}
+.slider-dots{gap:6px}
+.top-courses{margin-top:38px}
+.home-section{margin-top:52px}
+.course-section-heading{margin-bottom:20px;text-align:left}
+.course-section-heading h2{font-size:clamp(1.72rem,8vw,2.35rem);line-height:1.12}
+.course-section-heading p:not(.eyebrow){font-size:.9rem;line-height:1.65}
+.eyebrow{margin-bottom:8px;font-size:.76rem!important}
+.card-grid,.bundle-grid,.feature-course-grid,.stats-grid,.steps-grid{gap:12px}
+.top-course-card{overflow:hidden;padding:0}
+.top-course-image{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+.top-course-content{display:flex;flex-direction:column;min-height:0;padding:18px}
+.top-course-content h3{font-size:1.08rem;line-height:1.35}
+.top-course-content>p:not(.course-price){font-size:.88rem;line-height:1.62}
+.course-price{margin:10px 0 0;font-size:1.18rem!important}
+.course-card-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-top:14px}
+.course-card-actions .button{min-height:46px;padding:10px 8px;font-size:.78rem}
+.course-section-action{margin-top:16px}
+.course-section-action .button{min-height:48px}
+.pa-ways{margin-top:28px!important;gap:10px}
+.pa-ways a{min-height:76px;padding:16px}
+.pa-marquee{margin-top:38px!important}
+.stats-grid,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat-card,.step-card{min-width:0;padding:16px 12px}
+.stat-card strong{font-size:1.8rem}
+.stat-card>span:last-child{font-size:.76rem}
+.step-card{min-height:220px}
+.step-card h3{font-size:.98rem}
+.step-card p{font-size:.8rem}
+.mentor-carousel{height:300px}
+.mentor-card{width:168px;height:238px}
+.mentor-card.is-previous{transform:translate(-50%,-50%) translateX(-112px) scale(.82)}
+.mentor-card.is-next{transform:translate(-50%,-50%) translateX(112px) scale(.82)}
+.mentor-info{margin-top:14px}
+.mentor-info h3{font-size:1.12rem}
+.mentor-role{font-size:.86rem}
+.footer-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:28px 16px}
+.footer-brand{grid-column:1/-1}
+.footer-contact{grid-column:1/-1}
+.footer-column h2,.footer-brand h2{font-size:.95rem}
+.footer-column a,.footer-contact p{font-size:.82rem}
+.footer-bottom{align-items:flex-start;gap:12px}
+.footer-bottom p,.footer-bottom a{font-size:.76rem}
+.mobile-tabbar{position:fixed;right:0;bottom:0;left:0;z-index:3201;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:66px;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:rgba(17,17,20,.98);font-size:.68rem}
+.mobile-tabbar a{display:grid;min-width:0;place-items:center;align-content:center;gap:4px;border-radius:12px;color:var(--text-muted);text-decoration:none;font-size:.68rem;font-weight:700}
+.mobile-tabbar i{font-size:1rem}
+.mobile-tabbar a.active{color:var(--orange);background:rgba(255,122,24,.12)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+.reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}
+}
+@media (max-width:380px){
+.hero h1{font-size:clamp(2rem,10.8vw,2.55rem)}
+.hero-actions{grid-template-columns:1fr}
+.course-card-actions{grid-template-columns:1fr}
+.stats-grid,.steps-grid,.pa-ways{grid-template-columns:1fr}
+.step-card{min-height:0}
+.mentor-card{width:150px;height:220px}
+.mentor-card.is-previous{transform:translate(-50%,-50%) translateX(-78px) scale(.82)}
+.mentor-card.is-next{transform:translate(-50%,-50%) translateX(78px) scale(.82)}
+.footer-grid{grid-template-columns:1fr!important}
+}

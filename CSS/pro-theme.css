@@ -1,0 +1,79 @@
+/* Pure Academy professional theme. Loaded after the page CSS; remove its <link> to revert. */
+:root{--pa-line:#2b2b31;--pa-or:#ff7a18;--pa-or2:#ffab2e;--pa-grad:linear-gradient(135deg,#ff5e0e,#ff8a1f 55%,#ffb02e);--pa-ink:#160a00}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--pa-or2);outline-offset:2px}
+
+/* navbar */
+.header .navbar{border-radius:20px;border-color:var(--pa-line);background:rgba(20,20,23,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand-name,.footer-logo span{font-family:'Kaushan Script',cursive;font-weight:400;letter-spacing:0}
+.brand-name span,.footer-logo strong{font-weight:400}
+.header .nav-link{position:relative;border-radius:10px;background:transparent}
+.header .nav-link::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;background:var(--pa-or);transform:scaleX(0);transition:transform .25s}
+.header .nav-link:hover::after,.header .nav-link.active::after{transform:scaleX(1)}
+
+/* buttons */
+.button,.nav-cta{border-radius:14px;background:var(--pa-grad);color:var(--pa-ink);border:1px solid transparent}
+.button:hover,.nav-cta:hover{color:var(--pa-ink);box-shadow:0 10px 28px rgba(255,122,24,.4)}
+.button.secondary{background:rgba(255,255,255,.04);color:#f6f4f1;border-color:var(--pa-line)}
+.button.secondary:hover{color:#fff;border-color:var(--pa-or);background:rgba(255,122,24,.08)}
+
+/* headings */
+.hero h1{line-height:1.1;letter-spacing:-.035em}
+.hero h1 span:not(.cms-normal-text),.course-section-heading h2 span:not(.cms-normal-text),.page-heading h1 span:not(.cms-normal-text){background:var(--pa-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cms-normal-text{color:#f6f4f1}
+.eyebrow{letter-spacing:.01em;text-transform:none;font-size:.95rem}
+
+/* cards */
+.card{border-radius:16px;border-color:var(--pa-line);background:linear-gradient(160deg,#1c1c21,#141417)}
+.card:hover{border-color:var(--pa-or);box-shadow:0 18px 40px rgba(255,106,14,.18)}
+.top-course-card{border-radius:16px}
+.top-course-image{transition:transform .5s}
+.top-course-card:hover .top-course-image{transform:scale(1.04)}
+.course-price{color:var(--pa-or2);font-size:1.35rem;font-weight:800}
+.top-course-content .course-card-actions{margin-top:auto;padding-top:14px}
+.bundle-grid{grid-template-columns:minmax(0,560px);justify-content:center}
+.course-slider{border-radius:22px;border:1px solid var(--pa-line);box-shadow:0 25px 70px rgba(255,106,14,.22);overflow:hidden}
+
+/* forms */
+body:not(.dashboard-page) input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,textarea:focus,select:focus{border-color:var(--pa-or);box-shadow:0 0 0 4px rgba(255,122,24,.15);outline:0}
+
+/* footer */
+.site-footer{border-top:1px solid var(--pa-line)}
+.footer-column a{transition:color .2s,transform .2s}
+.footer-column a:hover{color:var(--pa-or);transform:translateX(4px)}
+
+/* home: course marquee + ways to learn */
+.home-page .top-courses{margin-top:56px}
+.pa-marquee{margin:72px -24px 0;padding-block:14px;overflow:hidden;border-block:1px solid var(--pa-line)}
+.pa-marquee div{display:flex;width:max-content;animation:pa-run 40s linear infinite}
+.pa-marquee span{margin-right:48px;font-size:1.15rem;font-weight:800;color:#8a847e;white-space:nowrap}
+.pa-marquee:hover div{animation-play-state:paused}
+@keyframes pa-run{to{transform:translateX(-50%)}}
+.pa-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.pa-ways a{text-decoration:none;color:#f6f4f1;padding:22px}
+.pa-ways i{color:var(--pa-or);font-size:1.5rem;margin-bottom:14px}
+.pa-ways h3{font-size:1.05rem;margin:0}
+
+@media (max-width:920px){.pa-ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.home-page{padding-top:120px}}
+@media (min-width:1101px){.header .navbar{position:relative}.header .nav-menu{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media (max-width:1100px){.header .nav-menu{position:static;transform:none;white-space:normal}}
+@media (max-width:700px){.header .nav-link::after{display:none}.header .nav-link.active{background:rgba(255,122,24,.14)}.pa-marquee{margin-inline:-16px}.bundle-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pa-marquee div{animation:none}.top-course-image{transition:none}}
+.stat-card[hidden]{display:none}
+
+/* courses page: search and tabs */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.course-browser{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.course-search{display:flex;align-items:center;gap:10px;flex:1 1 260px;max-width:380px;padding:0 16px;border:1px solid var(--pa-line);border-radius:14px;background:#0e0e11;color:#a8a29c}
+.course-search input{width:100%;min-height:48px;border:0;background:transparent;color:#f6f4f1;font:inherit;outline:0;box-shadow:none!important}
+.course-search:focus-within{border-color:var(--pa-or);box-shadow:0 0 0 4px rgba(255,122,24,.15)}
+.course-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.course-tab{min-height:44px;padding:0 16px;border:1px solid var(--pa-line);border-radius:14px;background:transparent;color:#a8a29c;font:600 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.course-tab:hover{border-color:var(--pa-or);color:#fff}
+.course-tab.is-active{background:var(--pa-grad);border-color:transparent;color:var(--pa-ink)}
+.course-card[hidden],.pa-empty[hidden]{display:none}
+.pa-empty{padding:40px 0;text-align:center;color:#a8a29c}
+.feature-course-grid{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}
+@media (max-width:700px){.feature-course-grid{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#09090b">
+    <title>PURE ACADEMY | Payment Numbers</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../CSS/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="../../JS/supabase-config.js" defer></script><script src="../../JS/supabase-client.js" defer></script><script src="../../JS/admin.js" defer></script>
+</head>
+<body data-admin-page="payment-methods">
+    <header class="admin-header"><a class="brand" href="../../index.html">PURE <strong>ACADEMY</strong><span>ADMIN</span></a><div class="header-actions"><a href="../../index.html">View website</a><button type="button" id="sign-out-button" hidden>Sign out</button></div></header>
+    <main class="admin-main"><div class="page-heading"><p class="eyebrow">Payment setup</p><h1>Payment numbers</h1><p>Update the payment details students use to enroll.</p></div>
+        <p class="notice" id="admin-status" role="status" aria-live="polite">Checking your admin access...</p>
+        <section class="login-card" id="admin-login" hidden><h2>Admin sign-in required</h2><p>Sign in with the account authorized in the Supabase admin setup.</p><a class="button" href="../Login.html?next=Ahasan/Admin-Payment-Methods.html">Go to login</a></section>
+        <div class="admin-layout" id="admin-app" hidden><nav class="admin-nav" aria-label="Admin workspaces">
+            <a href="Admin.html">Overview</a><a href="Admin-Courses.html">Courses</a><a href="Admin-Lessons.html">Lessons &amp; videos</a><a href="Admin-Payments.html">Payments</a><a class="is-current" href="Admin-Payment-Methods.html">Payment numbers</a><a href="Admin-Students.html">Students</a><a href="Admin-Messages.html">Messages</a><a href="Admin-Mentors.html">Mentors</a>
+        </nav><div class="admin-content"><section class="admin-section"><div class="section-heading"><div><p class="eyebrow">Payment setup</p><h2>Receiving accounts</h2></div><button class="button secondary" type="button" id="refresh-button">Refresh</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Provider</th><th>Receiver number</th><th>Account type</th><th>Enabled</th><th></th></tr></thead><tbody id="payment-methods-table"></tbody></table></div>
+        </section></div></div>
+    </main>
+</body>
+</html>
